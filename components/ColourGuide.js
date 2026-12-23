@@ -79,6 +79,7 @@ export default function ColourGuide() {
           </div>
           <figcaption className="mt-2 text-center text-xs text-neutral-500 dark:text-neutral-400">
             {entry.leader.name} · {entry.leader.id}
+            {entry.leader.colours && <> · {entry.leader.colours}</>}
           </figcaption>
         </figure>
 
@@ -98,7 +99,15 @@ export default function ColourGuide() {
             ))}
           </ul>
           <div className="rounded-md border border-neutral-200 bg-neutral-50 p-3 text-sm dark:border-neutral-800 dark:bg-neutral-950">
-            <p className="font-medium">Sample Leader: {entry.leader.name}</p>
+            <p className="font-medium">
+              Sample Leader: {entry.leader.name}
+              {entry.leader.colours && (
+                <span className="font-normal text-neutral-500 dark:text-neutral-400">
+                  {" "}
+                  ({entry.leader.colours} Leader)
+                </span>
+              )}
+            </p>
             <p className="text-neutral-600 dark:text-neutral-400">{entry.leader.note}</p>
           </div>
         </div>
