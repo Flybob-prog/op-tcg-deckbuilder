@@ -83,7 +83,14 @@ export default function CardGrid({ cards, builder, collection }) {
                   className="object-cover"
                   unoptimized
                 />
-              ) : null}
+              ) : (
+                // Cards from a set optcgapi.com hasn't added yet (see
+                // EXTRA_SETS in lib/optcg.js) have no picture until it does.
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 p-2 text-center text-neutral-500 dark:text-neutral-400">
+                  <span className="text-xs font-semibold">{card.card_set_id}</span>
+                  <span className="text-[10px]">Picture coming soon</span>
+                </div>
+              )}
 
               {builder && count > 0 && (
                 <span className="absolute right-1 top-1 rounded-full bg-black/80 px-2 py-0.5 text-xs font-semibold text-white">
